@@ -41,7 +41,7 @@ def test_get_haplotype_ids():
         'G6PD A- 202A_376G',
         'G6PD Mediterranean, Dallas, Panama, Sassari, Cagliari, Birmingham',
         'GSTT1 null/non-null'}
-    assert set(annotated_df['pgkb_haplotype_id'].values) == {'PA165988479', 'PA165947827', 'PA166121127', None}
+    assert set(annotated_df['pgkb_haplotype_id'].values) == {'PA165988479', 'PA165947827', 'PA166121127', np.nan}
 
 
 def test_get_functional_consequences():
