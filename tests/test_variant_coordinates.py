@@ -12,6 +12,11 @@ def test_parse_genotype():
     assert parse_genotype('something/(CCCACCCGA)2') == []
 
 
+def test_get_chrom_num_from_refseq(fasta: Fasta):
+    assert fasta.get_chrom_num_from_refseq('NC_000021.9') == '21'
+    assert fasta.get_chrom_num_from_refseq('NC_012920.1') == 'MT'
+
+
 def test_get_coordinates(fasta: Fasta):
     assert fasta.get_chr_pos_ref(
         'rs1051266',

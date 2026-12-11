@@ -154,10 +154,11 @@ class Fasta:
 
     @lru_cache
     def get_chrom_num_from_refseq(self, chrom_refseq):
-        # TODO use the assembly report? API call?
         m = re.search(r'Homo sapiens chromosome (.*?), ', self.record_dict[chrom_refseq].description)
         if m and m.group(1):
             return m.group(1)
+        if 'mitochondrion' in self.record_dict[chrom_refseq].description:
+            return 'MT'
         logger.warning(f'Could not get chromosome number for {chrom_refseq}')
         return None
 
