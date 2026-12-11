@@ -352,7 +352,7 @@ def explode_and_map_phenotypes(df, latest_mappings):
     :param df: dataframe to annotate (should have a 'Phenotype(s)' column)
     :return: dataframe with 'efo' column added
     """
-    df['Phenotype(s)'].fillna('', inplace=True)
+    df['Phenotype(s)'] = df['Phenotype(s)'].fillna('')
     split_phenotypes = split_and_explode_column(df, 'Phenotype(s)', 'split_phenotype')
     with multiprocessing.Pool(processes=24) as pool, multiprocessing.Manager() as manager:
         # Allow processes to share latest_mappings

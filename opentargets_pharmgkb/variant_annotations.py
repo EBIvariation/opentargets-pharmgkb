@@ -1,6 +1,5 @@
 import re
 
-import numpy as np
 import pandas as pd
 
 from opentargets_pharmgkb.pandas_utils import split_and_explode_column
@@ -165,12 +164,10 @@ def associate_annotations_with_alleles(annotation_df, clinical_alleles_df):
 
     # If _no_ part of a variant annotation is associated with any clinical annotation, want this listed with nan's
     # This is used only for counts, as we don't report these variant annotations
-    for idx, row in split_ann_df.iterrows():
-        vaid = row[VAR_ID_COL_NAME]
+    for position, vaid in enumerate(split_ann_df[VAR_ID_COL_NAME]):
         results_with_vaid = final_result[final_result[VAR_ID_COL_NAME] == vaid]
         if results_with_vaid.empty:
-            final_result = pd.concat([final_result,
-                                      pd.DataFrame(pd.concat([pd.Series([np.nan, np.nan, np.nan]), row])).T])
+            final_result = pd.concat([final_result, split_ann_df.iloc[[position]]])
     return final_result
 
 
